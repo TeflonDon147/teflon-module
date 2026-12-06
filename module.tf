@@ -1,0 +1,3 @@
+module "teflon-module" {
+  source = "git@github.com:TeflonDon147/my_modules.git//teflon?ref=v1.1.2"
+}
