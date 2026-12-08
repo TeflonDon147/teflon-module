@@ -3,7 +3,7 @@ module "teflon-module" {
 
   region = "us-east-1"
   instance_type = "t3.micro"
-  key-pair = "maya"
+  key_pair = "maya"
   tag = "MayaEc2"
   cidr_block = "10.0.0.0/16"
   ingress = [ 22, 80, 443, 8080 ]
