@@ -2,7 +2,7 @@ name: Terraform
 
 on:
   workflow_dispatch:
-    input:
+    inputs:
       action:
         type: choice
         description: 'plan or apply'
