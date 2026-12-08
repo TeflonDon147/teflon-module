@@ -12,7 +12,7 @@ on:
           - destroy
         required: true
         default: 'plan'
-      vars files:
+      vars_files:
         type: choice
         description: 'chose your tf.vars files'
         options:
@@ -51,11 +51,11 @@ jobs:
         run: terraform fmt -check -recursive
         continue-on-error: true
       - name: plan
-        run: terraform ${{ github.event.inputs.action }}
+        run: terraform ${{ github.event.inputs.action }} -var-file=${{ github.event.inputs.vars_files }}
         if: ${{ github.event.inputs.action == 'plan' }}
       - name: apply
-        run: terraform ${{ github.event.inputs.action }}
+        run: terraform ${{ github.event.inputs.action }} -var-file=${{ github.event.inputs.vars_files }} -auto-approve
         if: ${{ github.event.inputs.action == 'apply' }}
       - name: destory
-        run: terraform ${{ github.event.inputs.action }}
+        run: terraform ${{ github.event.inputs.action }} -var-file=${{ github.event.inputs.vars_files }} -auto-approve
         if: ${{ github.event.inputs.action == 'destroy' }}
