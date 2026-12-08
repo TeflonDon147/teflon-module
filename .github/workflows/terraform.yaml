@@ -5,13 +5,13 @@ on:
     input:
       action:
         type: choice
-        description: plan or apply
+        description: 'plan or apply'
         options:
           - plan
           - apply
           - destroy
         required: true
-        default: plan
+        default: 'plan'
 
 jobs:
   terraform:
