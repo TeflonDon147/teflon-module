@@ -1,7 +1,7 @@
 name: Terraform
 
 on:
-  workflows_dispatch:
+  workflow_dispatch:
     input:
       action:
         type: choice
