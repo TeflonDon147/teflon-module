@@ -1,9 +1,17 @@
 name: Terraform
 
 on:
-  push:
-    branches:
-      - main
+  workflows_dispatch:
+    input:
+      action:
+        type: choice
+        description: plan or apply
+        options:
+          - plan
+          - apply
+          - destroy
+        required: true
+        default: plan
 
 jobs:
   terraform:
@@ -35,6 +43,10 @@ jobs:
         continue-on-error: true
       - name: plan
         run: terraform plan
-        if: success()
-      #- name: apply
-        #run: terraform apply -auto-approve
+        if: ${{ github.event.input.action == 'plan' }}
+      - name: apply
+        run: terraform apply -auto-approve
+        if: ${{ github.event.input.action == 'apply' }}
+      - name: destory
+        run: terraform destroy -auto-approve
+        if: ${{ github.event.input.action == 'destroy' }}
