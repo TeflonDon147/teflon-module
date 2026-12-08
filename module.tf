@@ -1,36 +1,14 @@
 module "teflon-module" {
   source = "git@github.com:TeflonDon147/my_modules.git//teflon?ref=v1.5.0"
 
+  region        = var.region
+  instance_type = var.instance_type
+  key_pair      = var.key_pair
+  tag           = var.tag
+  cidr_block    = var.cidr_block
+  ingress       = var.ingress
+  egress        = var.egress
+  rt_cidr_block = var.rt_cidr_block
+
 }
 
-variable "region" {
-  type = string
-}
-
-variable "instance_type" {
-  type = string
-}
-
-variable "key_pair" {
-  type = string
-}
-
-variable "tag" {
-  type = string
-}
-
-variable "cidr_block" {
-  type = string
-}
-
-variable "ingress" {
-  type = list(number)
-}
-
-variable "egress" {
-  type = list(number)
-}
-
-variable "rt_cidr_block" {
-  type = string
-}
