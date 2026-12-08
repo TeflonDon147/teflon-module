@@ -1,5 +1,5 @@
 variable "region" {
-  tyep = string
+  type = string
 }
 
 variable "instance_type" {
