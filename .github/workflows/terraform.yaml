@@ -43,10 +43,10 @@ jobs:
         continue-on-error: true
       - name: plan
         run: terraform plan
-        if: ${{ github.event.input.action == 'plan' }}
+        if: ${{ github.event.inputs.action == 'plan' }}
       - name: apply
         run: terraform apply -auto-approve
-        if: ${{ github.event.input.action == 'apply' }}
+        if: ${{ github.event.inputs.action == 'apply' }}
       - name: destory
         run: terraform destroy -auto-approve
-        if: ${{ github.event.input.action == 'destroy' }}
+        if: ${{ github.event.inputs.action == 'destroy' }}
