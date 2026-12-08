@@ -1,5 +1,5 @@
 module "teflon-module" {
-  source = "git@github.com:TeflonDon147/my_modules.git//teflon?ref=v1.4.0"
+  source = "git@github.com:TeflonDon147/my_modules.git//teflon?ref=v1.5.0"
 
   region = "us-east-1"
   instance_type = "t3.micro"
