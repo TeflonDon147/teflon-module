@@ -42,11 +42,11 @@ jobs:
         run: terraform fmt -check -recursive
         continue-on-error: true
       - name: plan
-        run: ${{ github.event.inputs.action }}
+        run: terraform ${{ github.event.inputs.action }}
         if: ${{ github.event.inputs.action == 'plan' }}
       - name: apply
-        run: ${{ github.event.inputs.action }}
+        run: terraform ${{ github.event.inputs.action }}
         if: ${{ github.event.inputs.action == 'apply' }}
       - name: destory
-        run: ${{ github.event.inputs.action }}
+        run: terraform ${{ github.event.inputs.action }}
         if: ${{ github.event.inputs.action == 'destroy' }}
