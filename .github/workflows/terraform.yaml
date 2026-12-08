@@ -12,6 +12,15 @@ on:
           - destroy
         required: true
         default: 'plan'
+      vars files:
+        type: choice
+        description: 'chose your tf.vars files'
+        options:
+          - dev.tfvars
+          - prod.tfvars
+          - stage.tfvars
+        required: true
+        default: 'dev.tfvars'
 
 jobs:
   terraform:
