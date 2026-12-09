@@ -21,6 +21,15 @@ on:
           - stage.tfvars
         required: true
         default: 'dev.tfvars'
+      modules:
+        type: choice
+        description: 'chose the modules to create'
+        options:
+          - EC2
+          - IAM
+          - s3
+        required: true
+        default: 'EC2'
 
 jobs:
   terraform:
@@ -51,11 +60,14 @@ jobs:
         run: terraform fmt -check -recursive
         continue-on-error: true
       - name: plan
+        working-directory: ${{ github.event.inputs.modules }}
         run: terraform ${{ github.event.inputs.action }} -var-file=${{ github.event.inputs.vars_files }}
         if: ${{ github.event.inputs.action == 'plan' }}
       - name: apply
+        working-directory: ${{ github.event.inputs.modules }}
         run: terraform ${{ github.event.inputs.action }} -var-file=${{ github.event.inputs.vars_files }} -auto-approve
         if: ${{ github.event.inputs.action == 'apply' }}
       - name: destory
+        working-directory: ${{ github.event.inputs.modules }}
         run: terraform ${{ github.event.inputs.action }} -var-file=${{ github.event.inputs.vars_files }} -auto-approve
         if: ${{ github.event.inputs.action == 'destroy' }}
