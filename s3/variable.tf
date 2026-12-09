@@ -1,5 +1,5 @@
 variable "config_tags" {
-  type = any
+  type = map(string)
 }
 
 variable "notification_email" {

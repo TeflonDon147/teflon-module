@@ -1,39 +1,39 @@
 variable "tags_name" {
-  type    = string
+  type = string
   #default = "My Bucket"
 }
 
 variable "Env" {
-  type    = string
+  type = string
   #default = "dev"
 }
 
 variable "region" {
-  type    = string
+  type = string
   #default = "us-east-1"
 }
 
 variable "s3_name" {
-  type    = string
+  type = string
   #default = "maya"
 }
 
 variable "length" {
-  type    = number
+  type = number
   #default = 1
 }
 
 variable "max" {
-  type    = number
+  type = number
   #default = 147
 }
 
 variable "min" {
-  type    = number
+  type = number
   #default = 1
 }
 
 variable "separator" {
-  type    = string
+  type = string
   #default = "-"
 }
