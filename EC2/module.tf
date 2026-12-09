@@ -1,5 +1,5 @@
 module "teflon-module" {
-  source = "git@github.com:TeflonDon147/my_modules.git//teflon?ref=v1.5.0"
+  source = "git@github.com:TeflonDon147/my_modules.git//teflon?ref=v1.5.1"
 
   region        = var.region
   instance_type = var.instance_type
@@ -11,4 +11,3 @@ module "teflon-module" {
   rt_cidr_block = var.rt_cidr_block
 
 }
-
